@@ -1,0 +1,109 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+}
+
+body {
+  background-color: #000000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+/* Main Calculator Container */
+.cal-container {
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+  width: 320px;
+  border-radius: 28px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+/* Display / Answer Field */
+#anser-field {
+  width: 100%;
+  background-color: transparent;
+  border: none;
+  outline: none;
+  text-align: right;
+  font-size: 3rem;
+  font-weight: 600;
+  color: #ffffff;
+  padding: 1.2rem 0.8rem;
+  overflow-x: auto;
+}
+
+/* Rows Layout — exactly matches your HTML row structure */
+#buttons-row1,
+#buttons-row2,
+#buttons-row3,
+#buttons-row4,
+#buttons-row5 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* Base Button Style */
+.buttons {
+  border: none;
+  border-radius: 12px;
+  padding: 1rem 0;
+  font-size: 1.3rem;
+  font-weight: 500;
+  background-color: #303b62;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.buttons:hover {
+  opacity: 0.85;
+  transform: scale(0.97);
+}
+
+.buttons:active {
+  transform: scale(0.94);
+}
+
+/* Top row buttons: C, Del, /, x */
+#buttons-row1 .buttons {
+  background-color: #3a4472;
+  color: #c5cae9;
+  font-weight: 600;
+}
+
+/* Highlighted pink/magenta column — /, x, -, +, = */
+#buttons-row1 .buttons:nth-child(3), /* / */
+#buttons-row1 .buttons:nth-child(4), /* x */
+#buttons-row2 .buttons:nth-child(4), /* - */
+#buttons-row3 .buttons:nth-child(4), /* + */
+#buttons-row5 .buttons:nth-child(4) /* = */ {
+  background-color: #d848d8;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+#buttons-row1 .buttons:nth-child(3):hover,
+#buttons-row1 .buttons:nth-child(4):hover,
+#buttons-row2 .buttons:nth-child(4):hover,
+#buttons-row3 .buttons:nth-child(4):hover,
+#buttons-row5 .buttons:nth-child(4):hover {
+  background-color: #e65ce6;
+}
+
+/* Special sizing — 0 spans 2 columns, = spans 2 rows */
+#buttons-row5 .buttons:nth-child(2) { /* 0 button */
+  grid-column: span 2;
+}
+
+#buttons-row5 .buttons:nth-child(4) { /* = button */
+  grid-row: span 2;
+}
